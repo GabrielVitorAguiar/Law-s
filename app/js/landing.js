@@ -1,21 +1,22 @@
-const menuButton = document.querySelector(".landing-menu-toggle");
-const navigation = document.querySelector(".landing-nav");
+document.documentElement.classList.add("motion-ready");
 
-menuButton?.addEventListener("click", () => {
-  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Abrir navegação" : "Fechar navegação");
-  navigation?.classList.toggle("is-open", !isOpen);
-  const icon = menuButton.querySelector(".material-icons");
-  if (icon) icon.textContent = isOpen ? "menu" : "close";
-});
+const animatedElements = document.querySelectorAll(
+  ".capability-band, .section-heading, .solution-card, .workflow-copy, .workflow-steps article, .trust-section, .faq-heading, .faq-list details, .final-cta"
+);
 
-navigation?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("is-open");
-    menuButton?.setAttribute("aria-expanded", "false");
-    menuButton?.setAttribute("aria-label", "Abrir navegação");
-    const icon = menuButton?.querySelector(".material-icons");
-    if (icon) icon.textContent = "menu";
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -36px 0px" });
+
+  animatedElements.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 85}ms`);
+    revealObserver.observe(element);
   });
-});
+} else {
+  animatedElements.forEach((element) => element.classList.add("is-visible"));
+}

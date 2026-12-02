@@ -34,17 +34,6 @@
     </div>
   </div>
 
-  <script type="module">
-  import { auth } from "./js/firebase.js";
-  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
-
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      window.location.href = "painel.html";
-    }
-  });
-</script>
-
   <script type="module" src="./js/theme.js"></script>
   <script type="module" src="js/login.js"></script>
 </body>

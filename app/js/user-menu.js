@@ -32,7 +32,7 @@ logoutBtn.addEventListener("click", async () => {
 
   try {
     await signOut(auth);
-    window.location.href = "login.html";
+    window.location.replace("index.html");
   } catch (erro) {
     console.error("Não foi possível encerrar a sessão.", erro);
     logoutBtn.disabled = false;

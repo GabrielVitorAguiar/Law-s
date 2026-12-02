@@ -12,7 +12,7 @@ const temaEscuro = document.getElementById("temaEscuro");
 let usuario;
 
 onAuthStateChanged(auth, async (atual) => {
-  if (!atual) { window.location.href = "login.html"; return; }
+  if (!atual) { window.location.replace("index.html"); return; }
   usuario = atual;
   profileEmail.textContent = atual.email || "";
   document.getElementById("nome").value = atual.displayName || "";
