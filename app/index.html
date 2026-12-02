@@ -1,76 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Law's</title>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="./css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize clientes, processos e compromissos do seu escritório em um só lugar com Law's.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Law's — sua rotina jurídica em ordem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
-<body>
+<body class="landing-page">
+  <header class="landing-header">
+    <div class="landing-brand" aria-label="Law's"><span class="brand-mark"><span></span><span></span><span></span></span><span>Law<span class="brand-apostrophe">’</span>s</span></div>
+    <nav class="landing-nav" aria-label="Acesso à conta"><a class="landing-login" href="login.html">Entrar</a><a class="landing-cta landing-cta-small" href="login.html">Acessar o Law’s <span class="material-icons">arrow_forward</span></a></nav>
+  </header>
 
-<script type="module">
-  import { auth } from "./js/firebase.js";
-  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
+  <main>
+    <section class="landing-hero" id="inicio">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="kicker-dot"></span> ORGANIZAÇÃO JURÍDICA, SEM COMPLICAÇÃO</div>
+        <h1>Mais clareza na rotina.<br><span>Mais tempo para advogar.</span></h1>
+        <p>Cadastre clientes, organize processos, acompanhe a agenda e mantenha suas referências jurídicas em um só lugar.</p>
+        <div class="hero-actions"><a class="landing-cta" href="login.html">Organizar minha rotina <span class="material-icons">arrow_forward</span></a></div>
+        <div class="hero-note"><span class="material-icons">verified_user</span> Seus dados ficam associados à sua conta.</div>
+      </div>
+      <div class="hero-visual module-map" aria-label="As quatro áreas do Law’s: clientes, processos, agenda e jurisprudências">
+        <div class="map-glow"></div><div class="map-ring ring-outer"></div><div class="map-ring ring-inner"></div>
+        <div class="map-center"><span class="brand-mark"><span></span><span></span><span></span></span><b>Law’s</b><small>GESTÃO JURÍDICA</small></div>
+        <div class="module-tile module-client"><span class="material-icons">groups</span><span>Clientes</span></div>
+        <div class="module-tile module-process"><span class="material-icons">folder_open</span><span>Processos</span></div>
+        <div class="module-tile module-agenda"><span class="material-icons">calendar_month</span><span>Agenda</span></div>
+        <div class="module-tile module-juris"><span class="material-icons">gavel</span><span>Jurisprudências</span></div>
+        <span class="map-dot dot-a"></span><span class="map-dot dot-b"></span><span class="map-dot dot-c"></span><span class="map-dot dot-d"></span>
+      </div>
+    </section>
 
-  onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      window.location.href = "login.html";
-    } else {
-      console.log("Usuário logado:", user);
-    }
-  });
-</script>
+    <div class="capability-band" aria-label="Áreas da plataforma"><span>CLIENTES</span><i></i><span>PROCESSOS</span><i></i><span>AGENDA</span><i></i><span>PESQUISA JURÍDICA</span></div>
 
-<div class="menu">
+    <section class="solutions-section" id="solucoes">
+      <div class="section-heading"><div><span class="section-eyebrow">MENOS ABAS, MAIS CONTROLE</span><h2>O que seu escritório<br>precisa, mais perto.</h2></div><p>Uma plataforma feita para simplificar as tarefas que fazem parte de todo dia no Direito.</p></div>
+      <div class="solution-grid">
+        <article class="solution-card solution-featured"><div class="solution-top"><span class="solution-icon"><span class="material-icons">groups</span></span><span class="solution-number">01 / CLIENTES</span></div><h3>Cadastros e anotações de clientes</h3><p>Guarde dados de contato, consulte os perfis e registre anotações para manter as informações de cada cliente reunidas.</p><div class="feature-illustration clients-illustration"><span class="material-icons">person</span><span class="material-icons">description</span><span class="material-icons">contact_page</span><i></i><i></i><i></i></div></article>
+        <article class="solution-card"><div class="solution-top"><span class="solution-icon green-icon"><span class="material-icons">event_note</span></span><span class="solution-number">02 / AGENDA</span></div><h3>Compromissos, lembretes e anotações</h3><p>Use o calendário mensal para registrar itens e, se quiser, vinculá-los a um cliente.</p><div class="feature-illustration calendar-illustration"><span class="material-icons">calendar_month</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+        <article class="solution-card"><div class="solution-top"><span class="solution-icon blue-icon"><span class="material-icons">folder_open</span></span><span class="solution-number">03 / PROCESSOS</span></div><h3>Dados do processo em um só registro</h3><p>Cadastre número, cliente, área, status, descrição e anexos. Também é possível ativar o acompanhamento DataJud e consultar movimentações quando disponíveis.</p><div class="feature-illustration process-illustration"><span class="material-icons">folder</span><span class="material-icons">attach_file</span><span class="material-icons">notifications_active</span></div></article>
+        <article class="solution-card solution-dark"><div class="solution-top"><span class="solution-icon dark-icon"><span class="material-icons">gavel</span></span><span class="solution-number">04 / JURISPRUDÊNCIAS</span></div><h3>Suas referências jurídicas organizadas</h3><p>Cadastre título, tribunal, descrição e arquivo. Depois, pesquise e consulte os registros que você mesmo adicionou.</p><div class="feature-illustration law-illustration"><span class="material-icons">description</span><span class="material-icons">search</span><span>ARQUIVOS E REGISTROS</span></div></article>
+      </div>
+    </section>
 
-  <div class="menu-item" onclick="goTo('clientes.html')" aria-label="Abrir clientes">
-    <span class="material-icons">groups</span>
-    <span class="menu-label">Clientes</span>
-  </div>
+    <section class="workflow-section" id="como-funciona"><div class="workflow-copy"><span class="section-eyebrow">FEITO PARA SUA PRÁTICA</span><h2>Organização que<br>deixa espaço para<br><span>o que importa.</span></h2><p>Cadastre informações, consulte os registros do seu escritório e atualize seus compromissos na mesma plataforma.</p></div><div class="workflow-steps"><div class="workflow-line"></div><article><span class="step-index">01</span><div><h3>Registre</h3><p>Cadastre clientes, processos e referências.</p></div><span class="material-icons step-icon">post_add</span></article><article><span class="step-index">02</span><div><h3>Organize</h3><p>Adicione compromissos e vincule clientes.</p></div><span class="material-icons step-icon">event_available</span></article><article><span class="step-index">03</span><div><h3>Retome seu trabalho</h3><p>Encontre itens acessados recentemente no painel.</p></div><span class="material-icons step-icon">history</span></article></div></section>
 
-  <div class="menu-item" onclick="goTo('jurisprudencias.html')" aria-label="Abrir jurisprudências">
-    <span class="material-icons">gavel</span>
-    <span class="menu-label">Jurisprudências</span>
-  </div>
+    <section class="trust-section" id="privacidade"><div class="trust-mark"><span class="brand-mark"><span></span><span></span><span></span></span></div><div><span class="section-eyebrow">ACESSO E REGISTROS</span><h2>Seu espaço, sua conta.</h2><p>O acesso é feito com uma conta Google ou GitHub. Os registros de clientes, processos, agenda e jurisprudências ficam associados à conta autenticada no Law’s.</p></div><div class="trust-stamp"><span class="material-icons">account_circle</span><b>Conta<br>conectada</b><small>IDENTIFICA SEU ESPAÇO</small></div></section>
 
-  <div class="menu-item" onclick="goTo('agenda.html')" aria-label="Abrir calendário">
-    <span class="material-icons">calendar_month</span>
-    <span class="menu-label">Calendário</span>
-  </div>
+    <section class="faq-section" id="duvidas"><div class="faq-heading"><span class="section-eyebrow">PERGUNTAS FREQUENTES</span><h2>Ficou com<br>alguma dúvida?</h2><p>O essencial para entender como a plataforma funciona.</p></div><div class="faq-list"><details><summary>O que é o Law’s?<span class="material-icons">add</span></summary><p>O Law’s reúne ferramentas para cadastrar clientes, registrar processos e jurisprudências e organizar compromissos do escritório.</p></details><details><summary>Como começo a usar?<span class="material-icons">add</span></summary><p>Acesse com sua conta Google ou GitHub. O painel abre as áreas disponíveis para organizar seus registros.</p></details><details><summary>A área de jurisprudências pesquisa decisões na internet?<span class="material-icons">add</span></summary><p>Não. Ela permite cadastrar, pesquisar e consultar as jurisprudências e os arquivos que você adiciona ao app.</p></details><details><summary>A agenda sincroniza com o Google Calendar?<span class="material-icons">add</span></summary><p>Não. A agenda do Law’s funciona dentro do próprio app e permite registrar compromissos, lembretes e anotações.</p></details><details><summary>Como funciona o acompanhamento DataJud?<span class="material-icons">add</span></summary><p>Na ficha de um processo, você pode cadastrar o acompanhamento com número CNJ e tribunal. As consultas e movimentações dependem da integração DataJud estar disponível.</p></details></div></section>
 
-  <div class="menu-item" onclick="goTo('processos.html')" aria-label="Abrir processos">
-    <span class="material-icons">folder</span>
-    <span class="menu-label">Processos</span>
-  </div>
+    <section class="final-cta"><div class="final-cta-pattern"></div><div><span class="section-eyebrow">SUA ROTINA PODE FLUIR MELHOR</span><h2>Deixe a organização<br>trabalhar a seu favor.</h2><p>Entre no Law’s e reúna o dia a dia do seu escritório em um só lugar.</p></div><a href="login.html" class="final-button">Organizar minha rotina <span class="material-icons">arrow_forward</span></a><span class="final-asterisk">✳</span></section>
+  </main>
 
-</div>
-
-<div class="recentes-container">
-
-  <h2>Recentes</h2>
-
-  <div class="recentes-carousel">
-    <button type="button" id="recentesAnterior" class="carousel-btn" aria-label="Ver recentes anteriores">
-      <span class="material-icons">chevron_left</span>
-    </button>
-
-    <div id="recentes"></div>
-
-    <button type="button" id="recentesProximo" class="carousel-btn" aria-label="Ver mais recentes">
-      <span class="material-icons">chevron_right</span>
-    </button>
-  </div>
-
-</div>
-
-<script>
-  function goTo(page) {
-    window.location.href = page;
-  }
-</script>
-
-<script type="module" src="./js/recentes.js"></script>
-
+  <footer class="landing-footer"><div class="footer-main"><div class="landing-brand" aria-label="Law's"><span class="brand-mark"><span></span><span></span><span></span></span><span>Law<span class="brand-apostrophe">’</span>s</span></div><p>Mais clareza para a rotina jurídica.</p><p class="footer-modules">Clientes · Processos · Agenda · Jurisprudências cadastradas</p></div><div class="footer-bottom"><span>© 2026 Law’s. Feito para uma rotina jurídica mais organizada.</span><a href="login.html">Acessar minha conta <span class="material-icons">arrow_forward</span></a></div></footer>
+  <script src="./js/landing.js"></script>
 </body>
 </html>

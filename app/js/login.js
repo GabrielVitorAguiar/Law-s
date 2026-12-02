@@ -10,7 +10,6 @@ import {
 // ==========================
 
 const googleProvider = new GoogleAuthProvider();
-googleProvider.addScope("https://www.googleapis.com/auth/calendar.readonly");
 
 const githubProvider = new GithubAuthProvider();
 
@@ -27,14 +26,9 @@ const githubBtn = document.getElementById("githubBtn");
 
 loginBtn.addEventListener("click", async () => {
   try {
-    const result = await signInWithPopup(auth, googleProvider);
+    await signInWithPopup(auth, googleProvider);
 
-    const credential = GoogleAuthProvider.credentialFromResult(result);
-    const token = credential.accessToken;
-
-    sessionStorage.setItem("googleToken", token);
-
-    window.location.href = "index.html";
+    window.location.href = "painel.html";
 
   } catch (error) {
     if (error.code !== "auth/popup-closed-by-user") {
@@ -52,7 +46,7 @@ githubBtn.addEventListener("click", async () => {
     const result = await signInWithPopup(auth, githubProvider);
 
     if (result.user) {
-      window.location.href = "index.html";
+      window.location.href = "painel.html";
     }
 
   } catch (error) {

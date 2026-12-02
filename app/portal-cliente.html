@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Cliente - Law's</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="client-portal-page">
+  <main class="portal-client-container">
+    <section id="acessoPortal" class="modal portal-login-card">
+      <h1>Área do cliente</h1>
+      <p>Informe o código fornecido pelo seu advogado para consultar seus processos, mensagens e documentos.</p>
+      <form id="codigoForm">
+        <input id="codigoInformado" type="text" placeholder="Código de acesso" autocomplete="off" required>
+        <button class="primary-btn" type="submit">Acessar</button>
+      </form>
+      <p id="erroCodigo" class="form-feedback" aria-live="polite"></p>
+      <a class="portal-voltar" href="login.html">Voltar</a>
+    </section>
+
+    <section id="portalCliente" class="crud-container client-portal-content portal-home" hidden>
+      <header class="portal-client-header">
+        <div class="portal-client-brand">
+          <span class="material-icons">account_balance</span>
+          <span>Law's</span>
+        </div>
+        <button id="sairPortal" class="portal-exit-btn" type="button">
+          <span class="material-icons">logout</span>
+          Sair
+        </button>
+      </header>
+
+      <div class="portal-client-welcome">
+        <div class="portal-welcome-icon"><span class="material-icons">waving_hand</span></div>
+        <div>
+          <p class="portal-eyebrow">PORTAL DO CLIENTE</p>
+          <h1 id="boasVindasCliente">Área do cliente</h1>
+          <p>Escolha o processo que deseja acompanhar.</p>
+        </div>
+      </div>
+
+      <section class="perfil-section portal-client-section">
+        <div class="portal-section-title">
+          <span class="material-icons">gavel</span>
+          <h2>Seus processos</h2>
+        </div>
+        <p class="portal-section-description">Cada processo possui suas próprias mensagens, documentos e atualizações.</p>
+        <div id="processosClientePortal" class="portal-process-grid"></div>
+      </section>
+
+      <section class="perfil-section portal-client-section">
+        <div class="portal-section-title">
+          <span class="material-icons">forum</span>
+          <h2>Conversa geral</h2>
+        </div>
+        <p class="portal-section-description">Use este espaço para informações e documentos que não pertencem a um processo específico.</p>
+        <button id="acessarConversaGeral" class="folder-btn portal-general-button" type="button">
+          <span class="material-icons">chat</span>
+          Abrir conversa geral
+        </button>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="./js/theme.js"></script>
+  <script type="module" src="./js/portal-cliente.js"></script>
+</body>
+</html>

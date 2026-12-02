@@ -10,7 +10,7 @@ export function obterUsuarioAtual() {
       unsubscribe();
 
       if (!user) {
-        window.location.href = "login.html";
+        window.location.replace("index.html");
         return;
       }
 
